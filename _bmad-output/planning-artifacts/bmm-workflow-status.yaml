@@ -1,0 +1,102 @@
+# Workflow Status - Oxide
+# Generated: 2026-01-18
+# Track: BMad Method (Greenfield)
+
+generated: "2026-01-18"
+project: "Oxide"
+project_type: "SaaS - Cloud Cost Optimization Platform"
+selected_track: "bmad-method"
+field_type: "greenfield"
+workflow_path: "method-greenfield.yaml"
+
+# Technical Context (from elicitation)
+technical_context:
+  stack:
+    backend: "Python 3.12 + FastAPI"
+    cli: "Typer"
+    frontend: "FastAPI + Jinja2 + HTMX (minimal dashboard)"
+    database: "SQLicte (V1)"
+    infrastructure: "ECS Fargate"
+    iac: "Terraform"
+    ci_cd: "GitHub Actions"
+  license: "Apache-2.0"
+  target: "AWS multi-account (V1: few accounts, V2: ~300 org accounts)"
+
+workflow_status:
+  # Phase 1: Analysis (Optional)
+  - id: "brainstorm-project"
+    phase: 1
+    name: "Brainstorm"
+    agent: "analyst"
+    command: "/bmad:bmm:workflows:brainstorming"
+    status: "_bmad-output/analysis/brainstorming-session-2026-01-18.md"
+    
+  - id: "research"
+    phase: 1
+    name: "Research"
+    agent: "analyst"
+    status: "skipped"
+    
+  - id: "product-brief"
+    phase: 1
+    name: "Product Brief"
+    agent: "analyst"
+    status: "skipped"
+
+  # Phase 2: Planning (Required)
+  - id: "prd"
+    phase: 2
+    name: "Product Requirements Document"
+    agent: "pm"
+    command: "/bmad:bmm:workflows:create-prd"
+    status: "_bmad-output/planning-artifacts/prd.md"
+    
+  - id: "create-ux-design"
+    phase: 2
+    name: "UX Design"
+    agent: "ux-designer"
+    command: "/bmad:bmm:workflows:create-ux-design"
+    status: "_bmad-output/planning-artifacts/ux-design-specification.md"
+
+  # Phase 3: Solutioning (Required)
+  - id: "create-architecture"
+    phase: 3
+    name: "Architecture"
+    agent: "architect"
+    command: "/bmad:bmm:workflows:create-architecture"
+    status: "_bmad-output/planning-artifacts/architecture.md"
+    
+  - id: "create-epics-and-stories"
+    phase: 3
+    name: "Epics & Stories"
+    agent: "pm"
+    command: "/bmad:bmm:workflows:create-epics-and-stories"
+    status: "_bmad-output/planning-artifacts/epics.md"
+    
+  - id: "test-design"
+    phase: 3
+    name: "Test Design"
+    agent: "tea"
+    command: "/bmad:bmm:workflows:test-design"
+    status: "optional"
+    
+  - id: "implementation-readiness"
+    phase: 3
+    name: "Implementation Readiness Check"
+    agent: "architect"
+    command: "/bmad:bmm:workflows:implementation-readiness"
+    status: "_bmad-output/planning-artifacts/implementation-readiness-report-2026-01-19.md"
+
+  # Phase 4: Implementation
+  - id: "sprint-planning"
+    phase: 4
+    name: "Sprint Planning"
+    agent: "sm"
+    command: "/bmad:bmm:workflows:sprint-planning"
+    status: "required"
+
+next_workflow:
+  id: "sprint-planning"
+  name: "Sprint Planning"
+  agent: "sm"
+  command: "/bmad:bmm:workflows:sprint-planning"

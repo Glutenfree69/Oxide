@@ -1,0 +1,10 @@
+installation:
+  version: 6.0.0-alpha.23
+  installDate: 2026-01-18T21:31:04.492Z
+  lastUpdated: 2026-01-18T21:31:04.492Z
+modules:
+  - core
+  - bmm
+  - cis
+ides:
+  - opencode
